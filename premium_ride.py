@@ -1,6 +1,4 @@
 from base_ride import Ride
-
-
 class PremiumRide(Ride):
     def __init__(self, distance_km, snack):
         super().__init__(distance_km)
@@ -11,9 +9,13 @@ class PremiumRide(Ride):
         return self.__premium_base_rate + (self.distance_km * 3.00)
 
     def start_ride(self):
-        print("Starting VIP ride. Enjoy your snacks!")
+        print(f"Starting Premium Ride for {self.distance_km} km.")
 
     def complete_ride(self):
-        print("Completing VIP ride... Thank you for choosing our premium service!")
+        self.is_completed = True
+
+    def complete_ride(self):
+        print("=== PREMIUM RECEIPT ===")
+        print("Completing Premium ride... Thank you for choosing our premium service!")
         print(f"Fare: Php{self.calculate_fare():.2f}")
         print(f"Complimentary Snack: {self.__complimentary_snack}")
