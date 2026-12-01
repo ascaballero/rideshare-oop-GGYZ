@@ -14,5 +14,5 @@ class StandardRide(Ride):
     def complete_ride(self):
         self.is_completed = True
         print("=== STANDARD RECEIPT ===")
-        print(f"Distance: {self.distance_km} km.")
+        print(f"Distance: {self.distance_km} km")
         print(f"Fare: Php{self.calculate_fare():.2f}")
